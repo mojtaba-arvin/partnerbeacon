@@ -95,7 +95,7 @@ class PublicAgentSkillTests(unittest.TestCase):
 
     def test_catalog_and_agent_guidance_point_to_canonical_native_path(self):
         self.assertIn(".agents/skills/README.md", AGENTS)
-        self.assertIn(".agents/skills/README.md", (ROOT / "README.md").read_text(encoding="utf-8"))
+        self.assertIn(".agents/skills/README.md", (ROOT / "docs/bootstrap-template-reference.md").read_text(encoding="utf-8"))
         self.assertIn("Codex", CATALOG)
         self.assertIn("host compatibility", CATALOG.lower())
 
@@ -200,7 +200,7 @@ class PublicAgentSkillTests(unittest.TestCase):
         self.assertLess(len(decision), 4000)
 
     def test_pending_work_secondary_docs_delegate_to_the_canonical_contract(self):
-        readme = (ROOT / "README.md").read_text(encoding="utf-8")
+        readme = (ROOT / "docs/bootstrap-template-reference.md").read_text(encoding="utf-8")
         maintenance = (ROOT / "docs/architecture/template-maintenance.md").read_text(encoding="utf-8")
         for content in (readme, maintenance):
             self.assertIn("pending-work-recovery.md", content)
@@ -237,7 +237,7 @@ class PublicAgentSkillTests(unittest.TestCase):
         self.assertNotIn("find the exact repository's open Issue labeled", adoption)
 
     def test_readme_uses_distinct_adoption_overview_and_procedure_headings(self):
-        readme = (ROOT / "README.md").read_text(encoding="utf-8")
+        readme = (ROOT / "docs/bootstrap-template-reference.md").read_text(encoding="utf-8")
         self.assertIn("## Adoption overview", readme)
         self.assertIn("## Run an adoption preview", readme)
         self.assertNotIn("## Adopt an existing repository", readme)
